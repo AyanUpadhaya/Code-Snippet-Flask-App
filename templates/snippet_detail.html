@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ s.title }} :: SnipHub{% endblock %}
+{% block content %}
+<h2>
+  {{ s.title }}
+  <span class="badge bg-secondary">{{ s.language }}</span>
+</h2>
+
+<div class="position-relative">
+  <!-- Copy button -->
+  <button class="btn btn-sm btn-outline-primary position-absolute" 
+          style="top: 10px; right: 10px;" 
+          onclick="copySnippet()">
+    Copy
+  </button>
+
+  <pre><code id="snippetCode" class="language-{{s.language}}">{{ s.code }}</code></pre>
+</div>
+
+<div class="mt-3">
+  <a class="btn btn-primary" href="{{ url_for('edit_snippet', pk=s.id) }}">Edit</a>
+  <form class="d-inline" method="post" action="{{ url_for('delete_snippet', pk=s.id) }}" onsubmit="return confirm('Delete this snippet?');">
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Back</a>
+</div>
+
+<!-- Copy Script -->
+<script>
+function copySnippet() {
+    const codeText = document.getElementById("snippetCode").innerText.trim();
+    navigator.clipboard.writeText(codeText).then(() => {
+        alert("Copied to clipboard!");
+    }).catch(err => {
+        console.error("Copy failed", err);
+    });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Home :: SnipHub{% endblock %}
+
+{% block content %}
+<h2>Your snippets</h2>
+
+<!-- ===== FILTER BAR ===== -->
+<form method="get" class="row g-2 mb-4">
+  <div class="col-auto">
+    <select class="form-select" name="lang">
+      <option value="">All languages</option>
+      {% for lang in languages %}
+        <option value="{{ lang }}" {% if selected==lang %}selected{% endif %}>
+          {{ lang|capitalize }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Clear</a>
+  </div>
+</form>
+
+<!-- ===== SNIPPET CARDS ===== -->
+<div class="row g-3">
+  {% for snip in snippets %}
+  <div class="col-md-4">
+    <a class="text-decoration-none" href="{{ url_for('snippet_detail', pk=snip.id) }}">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-dark">{{ snip.title }}</h5>
+          <span class="badge bg-secondary">{{ snip.language }}</span>
+          <small class="text-muted d-block mt-2">{{ snip.created_at.strftime('%Y-%m-%d') }}</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-info">No snippets found.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

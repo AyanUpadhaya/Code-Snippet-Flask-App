@@ -1,0 +1,62 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+dist/
+build/
+
+# --- Virtual Environment ---
+venv/
+env/
+ENV/
+.venv/
+
+# --- Environment Variables ---
+.env
+*.env
+
+# --- Flask ---
+instance/
+*.log
+
+# --- Database (remove if not using sqlite) ---
+*.sqlite
+*.sqlite3
+snippets.db
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+
+# --- OS Junk ---
+.DS_Store
+Thumbs.db
+
+# --- Bytecode Cache ---
+*.pyc
+*.pyo
+*.pyd
+
+# --- Pip / Packaging ---
+pip-log.txt
+pip-wheel-metadata/
+__pycache__/
+
+# --- Coverage ---
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+
+# --- Migrations (if using Flask-Migrate later) ---
+migrations/
+
+# --- Pytest ---
+.pytest_cache/
+
